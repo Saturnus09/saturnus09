@@ -1,0 +1,150 @@
+import React, { useState, useEffect } from 'react';
+import { LoadingScreen } from './components/LoadingScreen';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { MenuSection } from './components/MenuSection';
+import { VipSection } from './components/VipSection';
+import { ReviewsSection } from './components/ReviewsSection';
+import { LocationContactSection } from './components/LocationContactSection';
+import { Footer } from './components/Footer';
+import { CartDrawer } from './components/CartDrawer';
+import { VipModal } from './components/VipModal';
+import { CartItem, MenuItem } from './types';
+import { CheckCircle2, ShoppingBag } from 'lucide-react';
+
+export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('restoran_modren_pekanbaru_cart') || localStorage.getItem('lumina_pekanbaru_cart');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isVipModalOpen, setIsVipModalOpen] = useState(false);
+  const [selectedVipRoomId, setSelectedVipRoomId] = useState<string | undefined>(undefined);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('restoran_modren_pekanbaru_cart', JSON.stringify(cartItems));
+    } catch (e) {
+      console.error('Failed saving cart state', e);
+    }
+  }, [cartItems]);
+
+  const showToast = (message: string) => {
+    setToastMessage(message);
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 3000);
+  };
+
+  const handleAddToCart = (item: MenuItem, notes?: string) => {
+    setCartItems((prev) => {
+      const existingIdx = prev.findIndex((ci) => ci.menuItem.id === item.id);
+      if (existingIdx > -1) {
+        const updated = [...prev];
+        updated[existingIdx].quantity += 1;
+        if (notes) updated[existingIdx].notes = notes;
+        return updated;
+      } else {
+        return [...prev, { menuItem: item, quantity: 1, notes }];
+      }
+    });
+
+    showToast(`"${item.name}" berhasil ditambahkan ke keranjang pesanan!`);
+  };
+
+  const handleUpdateQuantity = (id: string, delta: number) => {
+    setCartItems((prev) =>
+      prev
+        .map((ci) => {
+          if (ci.menuItem.id === id) {
+            const newQty = ci.quantity + delta;
+            return newQty > 0 ? { ...ci, quantity: newQty } : null;
+          }
+          return ci;
+        })
+        .filter(Boolean) as CartItem[]
+    );
+  };
+
+  const handleRemoveItem = (id: string) => {
+    setCartItems((prev) => prev.filter((ci) => ci.menuItem.id !== id));
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
+  };
+
+  const handleOpenVipModal = (roomId?: string) => {
+    setSelectedVipRoomId(roomId);
+    setIsVipModalOpen(true);
+  };
+
+  const totalCartCount = cartItems.reduce((acc, ci) => acc + ci.quantity, 0);
+
+  return (
+    <div className="min-h-screen bg-slate-950 font-sans text-slate-100 selection:bg-amber-500 selection:text-slate-950">
+      {/* Loading Screen before homepage loads */}
+      {isLoading ? (
+        <LoadingScreen onComplete={() => setIsLoading(false)} />
+      ) : (
+        <>
+          {/* Main Navigation */}
+          <Navbar
+            cartCount={totalCartCount}
+            onOpenCart={() => setIsCartOpen(true)}
+            onOpenVipModal={() => handleOpenVipModal()}
+          />
+
+          {/* Toast Notification */}
+          {toastMessage && (
+            <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-amber-500 text-slate-950 font-semibold text-xs shadow-2xl shadow-amber-500/30 border border-amber-300 animate-bounce">
+              <CheckCircle2 className="w-4 h-4 text-slate-950" />
+              <span>{toastMessage}</span>
+              <button
+                onClick={() => setIsCartOpen(true)}
+                className="ml-2 underline font-bold hover:text-slate-900 cursor-pointer"
+              >
+                Lihat Keranjang
+              </button>
+            </div>
+          )}
+
+          {/* Page Sections */}
+          <main>
+            <HeroSection onOpenVipModal={() => handleOpenVipModal()} />
+            <MenuSection onAddToCart={handleAddToCart} />
+            <VipSection onOpenVipModal={handleOpenVipModal} />
+            <ReviewsSection />
+            <LocationContactSection />
+          </main>
+
+          {/* Footer */}
+          <Footer />
+
+          {/* Interactive Drawers & Modals */}
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cartItems={cartItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
+          />
+
+          <VipModal
+            isOpen={isVipModalOpen}
+            onClose={() => setIsVipModalOpen(false)}
+            preSelectedRoomId={selectedVipRoomId}
+          />
+        </>
+      )}
+    </div>
+);
+}
