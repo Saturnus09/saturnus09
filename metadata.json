@@ -1,0 +1,6 @@
+{
+  "name": "restoran modren",
+  "description": "Restoran modern & VIP Lounge di Pekanbaru dengan menu makanan & minuman pilihan, reservasi VIP, ulasan pelanggan, dan keranjang pesanan online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
