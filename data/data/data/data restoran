@@ -1,0 +1,318 @@
+import { MenuItem, Review, VipRoom } from '../types';
+
+export const RESTAURANT_INFO = {
+  name: 'Restoran Modren & VIP Lounge',
+  city: 'Pekanbaru',
+  address: 'Jl. Jend. Sudirman No. 188, Kec. Pekanbaru Kota, Kota Pekanbaru, Riau 28111',
+  phone: '081770249121',
+  whatsapp: '6281770249121',
+  email: 'reservasi@restoranmodren.com',
+  hours: 'Senin - Minggu: 10:00 - 23:00 WIB',
+  googleMapsUrl: 'https://maps.google.com/?q=Pekanbaru',
+  tagline: 'Sensasi Kuliner Nusantara Modern dengan Sentuhan Kemewahan VIP di Pekanbaru',
+};
+
+export const FOOD_MENU: MenuItem[] = [
+  {
+    id: 'food-1',
+    name: 'Daging Rendang Wagyu Pekanbaru',
+    category: 'makanan',
+    price: 185000,
+    description: 'Daging Wagyu MB7 empuk dimasak perlahan 12 jam dengan bumbu rempah khas Sumatera & sentuhan minyak truffle.',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 142,
+    spicyLevel: 2,
+    isPopular: true,
+    isVipSpecial: true,
+    ingredients: ['Daging Wagyu MB7', 'Santan Kelapa Murni', 'Truffle Oil', 'Bumbu Rendang Khas Riau', 'Keripik Singkong Krenyes'],
+    calories: '540 kcal',
+    prepTime: '20-25 menit'
+  },
+  {
+    id: 'food-2',
+    name: 'Ayam Pop Sous-Vide Truffle Foam',
+    category: 'makanan',
+    price: 125000,
+    description: 'Ayam kampung organik dimasak teknik sous-vide ultra juicy, disajikan dengan foam kelapa gurih & sambal ijo smoked.',
+    image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 98,
+    spicyLevel: 1,
+    isPopular: true,
+    ingredients: ['Ayam Kampung Organik', 'Air Kelapa Muda', 'Coconut Foam', 'Minyak Cabai Hijau Smoked'],
+    calories: '420 kcal',
+    prepTime: '18-22 menit'
+  },
+  {
+    id: 'food-3',
+    name: 'Ikan Patin Bakar Tempoyak Gold',
+    category: 'makanan',
+    price: 145000,
+    description: 'Ikan Patin segar khas Pekanbaru dibakar arang kelapa dengan saus reduz tempoyak durian & garnish emas 24k comestible.',
+    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+    rating: 5.0,
+    reviewsCount: 86,
+    spicyLevel: 2,
+    isVipSpecial: true,
+    ingredients: ['Ikan Patin Segar Riau', 'Tempoyak Durian Premium', 'Daun Jeruk Purut', 'Madu Hutan Riau', 'Edible Gold Leaf'],
+    calories: '480 kcal',
+    prepTime: '25 menit'
+  },
+  {
+    id: 'food-4',
+    name: 'Gulai Kepala Ikan Kakap Royal',
+    category: 'makanan',
+    price: 195000,
+    description: 'Kepala ikan kakap merah segar disiram kuah gulai rempah khas Melayu Pekanbaru dengan aroma kecombrang & asam kandis.',
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 110,
+    spicyLevel: 3,
+    isPopular: true,
+    ingredients: ['Kepala Ikan Kakap Merah 800g', 'Kunyit Organik', 'Kecombrang', 'Asam Kandis', 'Santan Kental'],
+    calories: '610 kcal',
+    prepTime: '25-30 menit'
+  },
+  {
+    id: 'food-5',
+    name: 'Nasi Goreng Seafood Pekanbaru Supreme',
+    category: 'makanan',
+    price: 95000,
+    description: 'Nasi goreng beras solok bernuansa wajan wok hei tinggi dengan udang galah bakar, cumi segar, & telur mata sapi crispy.',
+    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 165,
+    spicyLevel: 1,
+    isPopular: true,
+    ingredients: ['Beras Solok Premium', 'Udang Galah Bakar', 'Cumi Ring Fresh', 'Telur Organik', 'Emping Udang'],
+    calories: '520 kcal',
+    prepTime: '15-18 menit'
+  },
+  {
+    id: 'food-6',
+    name: 'Sate Maranggi Black Angus Melt',
+    category: 'makanan',
+    price: 135000,
+    description: 'Tusukan daging Black Angus empuk yang direndam rempah pedas manis, dibakar di atas bara kayu arang & kecap artisan.',
+    image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 120,
+    spicyLevel: 1,
+    isVipSpecial: true,
+    ingredients: ['Black Angus Beef Striploin', 'Kecap Manis Artisan', 'Sambal Tomat Potong', 'Ketumbar Sangrai'],
+    calories: '490 kcal',
+    prepTime: '20 menit'
+  }
+];
+
+export const DRINK_MENU: MenuItem[] = [
+  {
+    id: 'drink-1',
+    name: 'Es Air Mata Pengantin Sparkling',
+    category: 'minuman',
+    price: 45000,
+    description: 'Mocktail ikonik khas Pekanbaru dengan agar-agar 3 warna, biji selasih, jeruk nipis segar & toping soda sparkling dingin.',
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 130,
+    isPopular: true,
+    ingredients: ['Agar-Agar Pelangi', 'Biji Selasih Organik', 'Sirup Cocopandan Artisan', 'Perasan Jeruk Nipis', 'Sparkling Soda'],
+    calories: '160 kcal',
+    prepTime: '5-8 menit'
+  },
+  {
+    id: 'drink-2',
+    name: 'Es Laksamana Mengamuk Deluxe',
+    category: 'minuman',
+    price: 48000,
+    description: 'Minuman istimewa Riau perpaduan potongan mangga kuwini manis gurih, santan kelapa muda, sagu mutiara & es batu serut.',
+    image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=800&q=80',
+    rating: 5.0,
+    reviewsCount: 115,
+    isPopular: true,
+    isVipSpecial: true,
+    ingredients: ['Mangga Kuwini Fresh', 'Santan Kelapa Segar', 'Sagu Mutiara', 'Gula Merah Cair', 'Daun Pandan Scent'],
+    calories: '210 kcal',
+    prepTime: '8 menit'
+  },
+  {
+    id: 'drink-3',
+    name: 'Kopi Riau Robusta Cold Brew Cream',
+    category: 'minuman',
+    price: 42000,
+    description: 'Cold brew 18 jam dari biji kopi Robusta Riau pilihan dengan foam salted caramel cream yang lembut di lidah.',
+    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 88,
+    ingredients: ['Single Origin Robusta Riau', 'Salted Caramel Cream', 'Susu Evaporasi', 'Vanilla Bean Extract'],
+    calories: '140 kcal',
+    prepTime: '5 menit'
+  },
+  {
+    id: 'drink-4',
+    name: 'Teh Tarik Rempah Pekanbaru',
+    category: 'minuman',
+    price: 35000,
+    description: 'Teh hitam pekat yang ditarik secara tradisional dengan racikan kayu manis, kapulaga, & krimer manis kental hangat/dingin.',
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 79,
+    ingredients: ['Teh Hitam Ceylon', 'Kayu Manis', 'Kapulaga', 'Krimer Manis Kental'],
+    calories: '180 kcal',
+    prepTime: '7 menit'
+  },
+  {
+    id: 'drink-5',
+    name: 'Juice Alpukat Float Espresso',
+    category: 'minuman',
+    price: 40000,
+    description: 'Smoothie alpukat mentega creamy dengan lelehan cokelat Belgian & topped dengan 1 shot espresso Arabika segar.',
+    image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 104,
+    isPopular: true,
+    ingredients: ['Alpukat Mentega Super', 'Shot Espresso Arabika', 'Belgian Chocolate Sauce', 'Susu Segar'],
+    calories: '260 kcal',
+    prepTime: '6-8 menit'
+  },
+  {
+    id: 'drink-6',
+    name: 'Artisanal Tropical Herbal Elixir',
+    category: 'minuman',
+    price: 38000,
+    description: 'Ramuan penyegar kesehatan dari ekstrak bunga telang, serai wangi, jahe merah, madu asli Riau, & perasan lemon segar.',
+    image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 65,
+    isVipSpecial: true,
+    ingredients: ['Bunga Telang', 'Jahe Merah Hutan', 'Serai Wangi', 'Madu Murni Riau', 'Perasan Lemon Fresh'],
+    calories: '95 kcal',
+    prepTime: '5 menit'
+  }
+];
+
+export const ALL_MENU = [...FOOD_MENU, ...DRINK_MENU];
+
+export const REVIEWS: Review[] = [
+  {
+    id: 'rev-1',
+    author: 'Bambang Triyono',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '1 Agustus 2026',
+    comment: 'Restoran modern paling juara di Pekanbaru! Daging Rendang Wagyu-nya sangat lembut sampai meleleh di mulut. Suasana VIP room-nya benar-benar eksklusif & pelayanan pelayannya sangat profesional.',
+    orderedItems: ['Daging Rendang Wagyu Pekanbaru', 'Es Air Mata Pengantin Sparkling'],
+    likes: 24,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Terima kasih Bapak Bambang! Kami sangat senang Bapak menikmati kelezatan Rendang Wagyu dan kenyamanan di VIP Room kami. Sampai jumpa di kunjungan berikutnya!',
+      date: '1 Agustus 2026'
+    }
+  },
+  {
+    id: 'rev-2',
+    author: 'Dr. Sarah Kartika',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '28 Juli 2026',
+    comment: 'Merayakan acara anniversary perkawinan di VIP Sultan Room Restoran Modren Pekanbaru. Dekorasi meja dan penyajian Gulai Kepala Ikan Kakap Royal sangat spektakuler. Tamu-tamu saya terkesan!',
+    orderedItems: ['Gulai Kepala Ikan Kakap Royal', 'Ikan Patin Bakar Tempoyak Gold', 'Es Laksamana Mengamuk Deluxe'],
+    likes: 18,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Selamat Anniversary Ibu Dr. Sarah! Kehormatan besar bagi kami menjadi bagian dari hari bahagia Ibu dan keluarga.',
+      date: '29 Juli 2026'
+    }
+  },
+  {
+    id: 'rev-3',
+    author: 'Rian Hidayat',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '22 Juli 2026',
+    comment: 'Pemesanan online via website ini sangat mudah dan cepat terhubung langsung ke WhatsApp resto (081770249121). Makanan datang masih hangat di area Sudirman Pekanbaru. Es Air Mata Pengantin-nya segar banget!',
+    orderedItems: ['Nasi Goreng Seafood Pekanbaru Supreme', 'Es Air Mata Pengantin Sparkling'],
+    likes: 15,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Terima kasih Mas Rian! Kepuasan dan kecepatan layanan antar di Pekanbaru adalah prioritas utama kami.',
+      date: '22 Juli 2026'
+    }
+  },
+  {
+    id: 'rev-4',
+    author: 'Siti Nurhaliza A.',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '15 Juli 2026',
+    comment: 'Tempat dinner favorit baru di Pekanbaru. Ayam Pop Sous-Vide nya super moist dan rasa truffle foam nya mewah sekali. Nilai 10/10 untuk rasa dan estetika tempatnya!',
+    orderedItems: ['Ayam Pop Sous-Vide Truffle Foam', 'Juice Alpukat Float Espresso'],
+    likes: 12,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Terima kasih banyak Mbak Siti! Senang sekali menu inovasi Ayam Pop Sous-Vide kami cocok dengan selera Mbak.',
+      date: '16 Juli 2026'
+    }
+  },
+  {
+    id: 'rev-5',
+    author: 'Ferry Anggara',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '10 Juli 2026',
+    comment: 'Sate Maranggi Black Angus nya luar biasa empuk! Dipadu dengan Kopi Riau Robusta Cold Brew Cream bikin makan malam bersama relasi bisnis jadi makin lancar.',
+    orderedItems: ['Sate Maranggi Black Angus Melt', 'Kopi Riau Robusta Cold Brew Cream'],
+    likes: 20,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Salam hangat Pak Ferry! Senang hidangan Sate Maranggi kami menemani momen bisnis Bapak di Pekanbaru.',
+      date: '11 Juli 2026'
+    }
+  },
+  {
+    id: 'rev-6',
+    author: 'Dewi Lestari',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
+    rating: 5,
+    date: '5 Juli 2026',
+    comment: 'Ikan Patin Tempoyak Gold-nya wajib dicoba bagi siapapun pencinta makanan Riau modern. Edible gold leaf di atasnya bikin visualnya sangat instagrammable!',
+    orderedItems: ['Ikan Patin Bakar Tempoyak Gold', 'Artisanal Tropical Herbal Elixir'],
+    likes: 31,
+    reply: {
+      author: 'Restoran Modren Concierge Team',
+      text: 'Terima kasih Ibu Dewi! Hidangan Ikan Patin Tempoyak Gold memang menjadi salah satu Masterpiece kebanggaan Restoran Modren Pekanbaru.',
+      date: '5 Juli 2026'
+    }
+  }
+];
+
+export const VIP_ROOMS: VipRoom[] = [
+  {
+    id: 'vip-sultan',
+    name: 'Sultan Suite Private Room',
+    capacity: '10 - 16 Tamu',
+    minSpend: 3500000,
+    description: 'Ruang jamuan eksklusif dengan meja marmer megah, private butler pribadi, sound system premium Bang & Olufsen, dan kamar mandi pribadi.',
+    image: '/src/assets/images/lumina_vip_room_1785775057696.jpg',
+    features: ['Personal Private Butler', 'Layar Presentation 85" 4K', 'Desain Interior Luxury Gold & Velvet', 'Akses Pintu Masuk VIP Terpisah', 'Custom Set Menu chef']
+  },
+  {
+    id: 'vip-emerald',
+    name: 'Emerald Executive Lounge',
+    capacity: '6 - 8 Tamu',
+    minSpend: 2000000,
+    description: 'Suasana intim cocok untuk rapat direksi, jamuan keluarga VIP, atau perayaan ulang tahun khusus dengan pencahayaan hangat mood control.',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+    features: ['Dedicated Waiter', 'Acoustic Soundproofing', 'Sommelier Wine Recommendation', 'Wireless Charging Station']
+  },
+  {
+    id: 'vip-sky',
+    name: 'Sky Garden Pavilion VIP',
+    capacity: '12 - 20 Tamu',
+    minSpend: 4500000,
+    description: 'Area semi-outdoor private di lantai rooftop dengan pemandangan lanskap kota Pekanbaru di malam hari & private live acoustic performance option.',
+    image: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80',
+    features: ['City View Pekanbaru Panoramic', 'Private Outdoor Terrace', 'Private BBQ Grill Station', 'Private Sommelier Bar']
+  }
+  ];
